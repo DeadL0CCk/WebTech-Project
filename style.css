@@ -103,6 +103,10 @@ legend {
     width: 50%;
 }
 
+.form-table td[colspan="2"] {
+    width: 100%;
+}
+
 .form-label {
     display: block;
     margin-bottom: 5px;
@@ -289,15 +293,43 @@ legend {
     color: #16866d;
 }
 
+.field-error {
+    color: #c43c3c;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: block;
+    font-weight: normal;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.data-table tbody tr.clickable-row {
+    cursor: pointer;
+}
+
+.data-table tbody tr.selected-row {
+    background-color: #cdebe3;
+}
+
 @media print {
-    .sidebar, .form-table, .button-table, .search-table, .no-print, fieldset {
+    .sidebar, .form-table, .button-table, .search-table, .no-print, fieldset, h1.page-title, #billMsg, #billForm, .msg {
         display: none !important;
     }
     body {
+        display: block;
         background-color: #fff;
+        padding: 0;
+    }
+    .content-area {
         padding: 0;
     }
     .main-layout {
         box-shadow: none;
+        border: none;
+    }
+    .main-layout td {
+        border: none;
     }
 }

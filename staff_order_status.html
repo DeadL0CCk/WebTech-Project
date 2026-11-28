@@ -31,7 +31,7 @@
                     <h1 class="page-title">Order Confirmation, Pickup Notification &amp; Status Updates</h1>
                     <p id="statusMsg" class="msg"></p>
 
-                    <form action="#" method="post">
+                    <form id="orderStatusForm" action="#" method="post" onsubmit="return validateOrderStatusForm()" novalidate>
                         <fieldset>
                             <legend>Order Status &amp; Customer Notification</legend>
                             <table class="form-table">
@@ -100,7 +100,7 @@
                                     <input type="text" id="search_order" name="search_order" class="form-control" placeholder="Search by Order ID, customer name, or outlet">
                                 </td>
                                 <td class="search-col-btn">
-                                    <button type="button" class="search-btn">Search Order</button>
+                                    <button type="button" id="searchOrderBtn" class="search-btn">Search Order</button>
                                 </td>
                             </tr>
                         </table>
@@ -116,7 +116,7 @@
                                     <th>Notification / Staff Note</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="orderStatusTableBody">
                                 <tr>
                                     <td>ORD-501</td>
                                     <td>Rahim Uddin</td>
@@ -149,5 +149,6 @@
         </tr>
     </table>
 
+    <script src="staff.js"></script>
 </body>
 </html>

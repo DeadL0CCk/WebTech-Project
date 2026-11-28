@@ -15,7 +15,7 @@
         <h1 class="page-title">Staff Login</h1>
         <p id="loginMsg" class="msg"></p>
 
-        <form action="staff_customers.html" method="get">
+        <form id="loginForm" action="staff_customers.html" method="post" onsubmit="return validateLoginForm()" novalidate>
             <fieldset>
                 <legend>Staff Authentication &amp; Shift</legend>
                 <table class="form-table">
@@ -65,5 +65,6 @@
         </form>
     </main>
 
+    <script src="staff.js"></script>
 </body>
 </html>
