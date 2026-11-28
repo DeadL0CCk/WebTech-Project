@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSC 3215 Web Technologies - Restaurant Management System Customer Portal">
+    <meta name="author" content="Sabit Hassan">
+    <meta name="keywords" content="HTML, CSS, JavaScript, DOM, AIUB, Customer Orders">
+    <title>My Orders &amp; Tracking - Customer Portal</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <table class="main-layout">
+        <tr>
+            <td class="sidebar">
+                <header class="sidebar-title">Customer Portal</header>
+                <p id="sidebarCustomerInfo" class="sidebar-user"></p>
+                <nav>
+                    <ul class="sidebar-menu">
+                        <li><a href="customer_menu.html">Browse Menu &amp; Cart</a></li>
+                        <li><a href="customer_checkout.html">Checkout &amp; Receipt</a></li>
+                        <li class="active"><a href="customer_orders.html">My Orders &amp; Tracking</a></li>
+                        <li><a href="customer_login.html" id="logoutLink">Logout</a></li>
+                    </ul>
+                </nav>
+            </td>
+
+            <td class="content-area">
+                <main>
+                    <h1 class="page-title">My Orders, Live Status &amp; Cancellation</h1>
+                    <p id="ordersMsg" class="msg"></p>
+
+                    <form id="orderTrackForm" action="#" method="post" onsubmit="return validateOrderCancelForm()" novalidate>
+                        <fieldset>
+                            <legend>Selected Order Inspector (Cancellation Allowed Only Before Confirmation)</legend>
+                            <table class="form-table">
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="track_order_id">Order ID</label>
+                                        <input type="text" id="track_order_id" name="track_order_id" class="form-control" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="track_outlet">Outlet / Branch</label>
+                                        <input type="text" id="track_outlet" name="track_outlet" class="form-control" readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="track_option">Order Option</label>
+                                        <input type="text" id="track_option" name="track_option" class="form-control" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="track_payment">Payment Method</label>
+                                        <input type="text" id="track_payment" name="track_payment" class="form-control" readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="track_total">Final Invoice Total</label>
+                                        <input type="text" id="track_total" name="track_total" class="form-control" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="track_status">Current Order Status</label>
+                                        <input type="text" id="track_status" name="track_status" class="form-control" readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <label class="form-label" for="track_detail">Delivery Address / Pickup Token / Table</label>
+                                        <input type="text" id="track_detail" name="track_detail" class="form-control" readonly>
+                                    </td>
+                                </tr>
+                            </table>
+                        </fieldset>
+
+                        <table class="button-table">
+                            <tr>
+                                <td><button type="submit" id="cancelOrderBtn" class="btn">Cancel Order</button></td>
+                                <td><button type="reset" class="btn">Clear</button></td>
+                            </tr>
+                        </table>
+                    </form>
+
+                    <section>
+                        <h2 class="list-section-title">My Order History (Click Row to Inspect)</h2>
+
+                        <table class="search-table">
+                            <tr>
+                                <td class="search-col-input">
+                                    <label class="form-label" for="search_order">Search Order</label>
+                                    <input type="text" id="search_order" name="search_order" class="form-control" placeholder="Search by Order ID, outlet, payment, or status">
+                                </td>
+                                <td class="search-col-btn">
+                                    <button type="button" id="searchOrderBtn" class="search-btn">Search Order</button>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Outlet</th>
+                                    <th>Option</th>
+                                    <th>Payment Option</th>
+                                    <th>Final Total</th>
+                                    <th>Order Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerOrdersBody"></tbody>
+                        </table>
+                    </section>
+                </main>
+            </td>
+        </tr>
+    </table>
+
+    <script src="customer.js"></script>
+</body>
+</html>

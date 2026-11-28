@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSC 3215 Web Technologies - Restaurant Management System Customer Portal">
+    <meta name="author" content="Sabit Hassan">
+    <meta name="keywords" content="HTML, CSS, JavaScript, AIUB, Customer Login">
+    <title>Customer Login - Restaurant Management System</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <main class="login-wrapper">
+        <h1 class="page-title">Customer Login</h1>
+        <p id="customerLoginMsg" class="msg"></p>
+
+        <form id="customerLoginForm" action="customer_menu.html" method="post" onsubmit="return validateCustomerLoginForm()" novalidate>
+            <fieldset>
+                <legend>Customer Sign-In &amp; Preferred Outlet</legend>
+                <table class="form-table">
+                    <tr>
+                        <td colspan="2">
+                            <label class="form-label" for="customer_login_id">Mobile Number or Email <span class="required">*</span></label>
+                            <input type="text" id="customer_login_id" name="customer_login_id" class="form-control" placeholder="01711000111 or rahim@example.com" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <label class="form-label" for="password">Password <span class="required">*</span></label>
+                            <input type="password" id="password" name="password" class="form-control" placeholder="Enter Password (min 6 chars)" minlength="6" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <label class="form-label" for="outlet">Preferred Outlet / Branch <span class="required">*</span></label>
+                            <select id="outlet" name="outlet" class="form-control" required>
+                                <option value="">select</option>
+                                <option value="Gulshan">Gulshan</option>
+                                <option value="Dhanmondi">Dhanmondi</option>
+                                <option value="Bailey Road">Bailey Road</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <table class="button-table">
+                <tr>
+                    <td><button type="submit" class="btn">Login</button></td>
+                    <td><button type="reset" class="btn">Reset</button></td>
+                </tr>
+            </table>
+        </form>
+
+        <p class="auth-switch">New customer? <a href="customer_register.html">Create an account</a></p>
+    </main>
+
+    <script src="customer.js"></script>
+</body>
+</html>
