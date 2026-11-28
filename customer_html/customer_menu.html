@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSC 3215 Web Technologies - Restaurant Management System Customer Portal">
+    <meta name="author" content="Sabit Hassan">
+    <meta name="keywords" content="HTML, CSS, JavaScript, DOM, AIUB, Customer Menu">
+    <title>Browse Menu &amp; Cart - Customer Portal</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <table class="main-layout">
+        <tr>
+            <td class="sidebar">
+                <header class="sidebar-title">Customer Portal</header>
+                <p id="sidebarCustomerInfo" class="sidebar-user"></p>
+                <nav>
+                    <ul class="sidebar-menu">
+                        <li class="active"><a href="customer_menu.html">Browse Menu &amp; Cart</a></li>
+                        <li><a href="customer_checkout.html">Checkout &amp; Receipt</a></li>
+                        <li><a href="customer_orders.html">My Orders &amp; Tracking</a></li>
+                        <li><a href="customer_login.html" id="logoutLink">Logout</a></li>
+                    </ul>
+                </nav>
+            </td>
+
+            <td class="content-area">
+                <main>
+                    <h1 class="page-title">Browse Menu &amp; Indicative Cart</h1>
+                    <p id="menuMsg" class="msg"></p>
+
+                    <form id="menuCartForm" action="customer_checkout.html" method="post" onsubmit="return validateMenuCartForm()" novalidate>
+                        <fieldset>
+                            <legend>Select Outlet &amp; Add Food Items</legend>
+                            <table class="form-table">
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="outlet">Ordering Outlet / Branch <span class="required">*</span></label>
+                                        <select id="outlet" name="outlet" class="form-control" required>
+                                            <option value="">select</option>
+                                            <option value="Gulshan">Gulshan</option>
+                                            <option value="Dhanmondi">Dhanmondi</option>
+                                            <option value="Bailey Road">Bailey Road</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="food_item">Food Item (Prices Excl. Tax) <span class="required">*</span></label>
+                                        <select id="food_item" name="food_item" class="form-control" onchange="syncCustomerUnitPrice()" required>
+                                            <option value="" data-price="0">select</option>
+                                            <option value="Kacchi Biryani (Half)" data-price="320">Kacchi Biryani (Half) - 320.00</option>
+                                            <option value="Chicken Roast Pulao" data-price="280">Chicken Roast Pulao - 280.00</option>
+                                            <option value="Borhani (Glass)" data-price="90">Borhani (Glass) - 90.00</option>
+                                            <option value="Firni Cup" data-price="100">Firni Cup - 100.00</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="unit_price">Unit Price (Excl. Tax)</label>
+                                        <input type="text" id="unit_price" name="unit_price" class="form-control" value="0.00" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="quantity">Quantity <span class="required">*</span></label>
+                                        <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="100" value="1" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="line_subtotal">Line Subtotal (BDT)</label>
+                                        <input type="text" id="line_subtotal" name="line_subtotal" class="form-control" value="0.00" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="special_note">Special Kitchen Note</label>
+                                        <input type="text" id="special_note" name="special_note" class="form-control" placeholder="e.g. Extra salad, less oil">
+                                    </td>
+                                </tr>
+                            </table>
+                        </fieldset>
+
+                        <table class="button-table">
+                            <tr>
+                                <td><button type="button" id="addToCartBtn" class="btn">Add to Cart</button></td>
+                                <td><button type="button" id="removeLastCartBtn" class="btn">Remove Last</button></td>
+                                <td><button type="button" id="clearCartBtn" class="btn">Clear Cart</button></td>
+                                <td><button type="submit" class="btn">Proceed to Checkout</button></td>
+                            </tr>
+                        </table>
+                    </form>
+
+                    <section>
+                        <h2 id="cartTotalText" class="list-section-title">Current Cart (0 items | Indicative Total: 0.00 BDT)</h2>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Item</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Special Note</th>
+                                    <th>Line Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerCartBody"></tbody>
+                        </table>
+                    </section>
+
+                    <section class="section-gap">
+                        <h2 class="list-section-title">Outlet Menu Price List (Click Row to Select)</h2>
+                        <table class="search-table">
+                            <tr>
+                                <td class="search-col-input">
+                                    <label class="form-label" for="search_menu">Search Menu</label>
+                                    <input type="text" id="search_menu" name="search_menu" class="form-control" placeholder="Search dish name, category, or price">
+                                </td>
+                                <td class="search-col-btn">
+                                    <button type="button" id="searchMenuBtn" class="search-btn">Search</button>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Code</th>
+                                    <th>Dish Name</th>
+                                    <th>Category</th>
+                                    <th>Unit Price (Excl. Tax)</th>
+                                    <th>Availability</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menuPriceTableBody">
+                                <tr data-item="Kacchi Biryani (Half)">
+                                    <td>MENU-01</td>
+                                    <td>Kacchi Biryani (Half)</td>
+                                    <td>Main Platter</td>
+                                    <td>320.00</td>
+                                    <td>Available</td>
+                                </tr>
+                                <tr data-item="Chicken Roast Pulao">
+                                    <td>MENU-02</td>
+                                    <td>Chicken Roast Pulao</td>
+                                    <td>Main Platter</td>
+                                    <td>280.00</td>
+                                    <td>Available</td>
+                                </tr>
+                                <tr data-item="Borhani (Glass)">
+                                    <td>MENU-03</td>
+                                    <td>Borhani (Glass)</td>
+                                    <td>Beverage</td>
+                                    <td>90.00</td>
+                                    <td>Available</td>
+                                </tr>
+                                <tr data-item="Firni Cup">
+                                    <td>MENU-04</td>
+                                    <td>Firni Cup</td>
+                                    <td>Dessert</td>
+                                    <td>100.00</td>
+                                    <td>Available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </main>
+            </td>
+        </tr>
+    </table>
+
+    <script src="customer.js"></script>
+</body>
+</html>

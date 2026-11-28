@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CSC 3215 Web Technologies - Restaurant Management System Customer Portal">
+    <meta name="author" content="Sabit Hassan">
+    <meta name="keywords" content="HTML, CSS, JavaScript, DOM, AIUB, Customer Checkout">
+    <title>Checkout &amp; Order Receipt - Customer Portal</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <table class="main-layout">
+        <tr>
+            <td class="sidebar">
+                <header class="sidebar-title">Customer Portal</header>
+                <p id="sidebarCustomerInfo" class="sidebar-user"></p>
+                <nav>
+                    <ul class="sidebar-menu">
+                        <li><a href="customer_menu.html">Browse Menu &amp; Cart</a></li>
+                        <li class="active"><a href="customer_checkout.html">Checkout &amp; Receipt</a></li>
+                        <li><a href="customer_orders.html">My Orders &amp; Tracking</a></li>
+                        <li><a href="customer_login.html" id="logoutLink">Logout</a></li>
+                    </ul>
+                </nav>
+            </td>
+
+            <td class="content-area">
+                <main>
+                    <h1 class="page-title">Order Checkout &amp; Binding Receipt (No Internal Transaction)</h1>
+                    <p id="checkoutMsg" class="msg"></p>
+
+                    <form id="checkoutForm" action="#" method="post" onsubmit="return validateCheckoutForm()" novalidate>
+                        <fieldset>
+                            <legend>Delivery / Pickup Option &amp; Payment Verification</legend>
+                            <table class="form-table">
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="order_id">Order Reference ID</label>
+                                        <input type="text" id="order_id" name="order_id" class="form-control" value="ORD-504" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="slip_id">Receipt / Invoice ID</label>
+                                        <input type="text" id="slip_id" name="slip_id" class="form-control" value="INV-504" readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="customer_name">Customer Name <span class="required">*</span></label>
+                                        <input type="text" id="customer_name" name="customer_name" class="form-control" maxlength="60" required>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="phone">Contact Phone <span class="required">*</span></label>
+                                        <input type="tel" id="phone" name="phone" class="form-control" pattern="01[3-9][0-9]{8}" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="outlet">Outlet / Branch <span class="required">*</span></label>
+                                        <select id="outlet" name="outlet" class="form-control" required>
+                                            <option value="">select</option>
+                                            <option value="Gulshan">Gulshan</option>
+                                            <option value="Dhanmondi">Dhanmondi</option>
+                                            <option value="Bailey Road">Bailey Road</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="order_option">Order Option <span class="required">*</span></label>
+                                        <select id="order_option" name="order_option" class="form-control" required>
+                                            <option value="Delivery">Delivery</option>
+                                            <option value="Pre-order / Pickup">Pre-order / Pickup</option>
+                                            <option value="Dine-in Reservation">Dine-in Reservation</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <label id="fulfillmentLabel" class="form-label" for="fulfillment_detail">Delivery Address <span class="required">*</span></label>
+                                        <input type="text" id="fulfillment_detail" name="fulfillment_detail" class="form-control" placeholder="e.g. House 12, Road 55, Gulshan 2" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="payment_option">Payment Option (No Card Details Stored) <span class="required">*</span></label>
+                                        <select id="payment_option" name="payment_option" class="form-control" required>
+                                            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                                            <option value="bKash (External Gateway)">bKash (External Gateway)</option>
+                                            <option value="Nagad (External Gateway)">Nagad (External Gateway)</option>
+                                            <option value="Visa / MasterCard (External Gateway)">Visa / MasterCard (External Gateway)</option>
+                                            <option value="Pay at Outlet (Dine-in)">Pay at Outlet (Dine-in)</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="discount">Promo Discount (%)</label>
+                                        <input type="number" id="discount" name="discount" class="form-control" min="0" max="100" value="0">
+                                    </td>
+                                </tr>
+                                <tr id="mockTrxRow" class="is-hidden">
+                                    <td colspan="2">
+                                        <label class="form-label" for="mock_trx_id">External Gateway Mock Transaction ID <span class="required">*</span></label>
+                                        <input type="text" id="mock_trx_id" name="mock_trx_id" class="form-control" placeholder="e.g. TRX904512 (Simulated reference only — never enter card numbers or PINs)">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="subtotal">Cart Subtotal (Excl. Tax)</label>
+                                        <input type="text" id="subtotal" name="subtotal" class="form-control" value="820.00" readonly>
+                                    </td>
+                                    <td>
+                                        <label class="form-label" for="vat">Applicable Tax / VAT (5%)</label>
+                                        <input type="text" id="vat" name="vat" class="form-control" value="41.00" readonly>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="form-label" for="total_amount">Final Payable Total (BDT)</label>
+                                        <input type="text" id="total_amount" name="total_amount" class="form-control" value="861.00" readonly>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                        </fieldset>
+
+                        <table class="button-table">
+                            <tr>
+                                <td><button type="submit" class="btn">Place Order</button></td>
+                                <td><button type="reset" class="btn">Reset</button></td>
+                                <td><button type="button" id="printReceiptBtn" class="btn" disabled>Print Receipt</button></td>
+                            </tr>
+                        </table>
+                    </form>
+
+                    <section class="slip-box">
+                        <div class="slip-header">Customer Binding Order Receipt (Non-Transactional Record)</div>
+                        <p>
+                            <strong>Receipt ID:</strong> <span id="p_slip">INV-504</span> &nbsp;|&nbsp;
+                            <strong>Order ID:</strong> <span id="p_order">ORD-504</span> &nbsp;|&nbsp;
+                            <strong>Option:</strong> <span id="p_opt">Delivery</span>
+                        </p>
+                        <p class="slip-line">
+                            <strong>Payment Option:</strong> <span id="p_pay">Cash on Delivery (COD)</span> &nbsp;|&nbsp;
+                            <strong>Settlement Status:</strong> <span id="p_status">Pending (COD / Pay at Outlet)</span>
+                        </p>
+                        <p class="slip-line">
+                            <strong>Subtotal:</strong> <span id="p_sub">820.00</span> &nbsp;|&nbsp;
+                            <strong>Discount:</strong> <span id="p_disc">0%</span> &nbsp;|&nbsp;
+                            <strong>Tax/VAT (5%):</strong> <span id="p_vat">41.00</span> &nbsp;|&nbsp;
+                            <strong>Final Total:</strong> <span id="p_total">861.00</span> BDT
+                        </p>
+                    </section>
+                </main>
+            </td>
+        </tr>
+    </table>
+
+    <script src="customer.js"></script>
+</body>
+</html>
