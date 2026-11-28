@@ -31,7 +31,7 @@
                     <h1 class="page-title">Customer Order Creation (Indicative Cart)</h1>
                     <p id="orderMsg" class="msg"></p>
 
-                    <form action="#" method="post">
+                    <form id="orderForm" action="#" method="post" onsubmit="return validateOrderForm()" novalidate>
                         <fieldset>
                             <legend>Order &amp; Item Selection</legend>
                             <table class="form-table">
@@ -43,6 +43,7 @@
                                     <td>
                                         <label class="form-label" for="outlet">Outlet / Location <span class="required">*</span></label>
                                         <select id="outlet" name="outlet" class="form-control" required>
+                                            <option value="">select</option>
                                             <option value="Gulshan">Gulshan</option>
                                             <option value="Dhanmondi">Dhanmondi</option>
                                             <option value="Bailey Road">Bailey Road</option>
@@ -54,25 +55,33 @@
                                         <label class="form-label" for="customer_id">Customer <span class="required">*</span></label>
                                         <select id="customer_id" name="customer_id" class="form-control" required>
                                             <option value="">select</option>
-                                            <option value="CUST-101">CUST-101 - Rahim Uddin (Delivery)</option>
-                                            <option value="CUST-102">CUST-102 - Nusrat Jahan (Pre-order / Pickup)</option>
-                                            <option value="CUST-103">CUST-103 - Tanvir Ahmed (Dine-in Reservation)</option>
+                                            <option value="CUST-101">CUST-101 - Rahim Uddin (Gulshan - Delivery)</option>
+                                            <option value="CUST-102">CUST-102 - Nusrat Jahan (Dhanmondi - Pre-order / Pickup)</option>
+                                            <option value="CUST-103">CUST-103 - Tanvir Ahmed (Bailey Road - Dine-in Reservation)</option>
                                         </select>
                                     </td>
                                     <td>
                                         <label class="form-label" for="payment_option">Payment Option <span class="required">*</span></label>
                                         <select id="payment_option" name="payment_option" class="form-control" required>
-                                            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                                            <option value="">select</option>
+                                            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
                                             <option value="bKash (External Gateway)">bKash (External Gateway)</option>
+                                            <option value="Nagad (External Gateway)">Nagad (External Gateway)</option>
                                             <option value="Visa / MasterCard (External Gateway)">Visa / MasterCard (External Gateway)</option>
-                                            <option value="No Payment (Dine-in Reservation)">No Payment (Dine-in Reservation)</option>
+                                            <option value="Pay at Outlet (Dine-in)">Pay at Outlet (Dine-in)</option>
                                         </select>
+                                    </td>
+                                </tr>
+                                <tr id="mockTrxRow" class="is-hidden">
+                                    <td colspan="2">
+                                        <label class="form-label" for="mock_trx_id">Mock Transaction ID (External Gateway) <span class="required">*</span></label>
+                                        <input type="text" id="mock_trx_id" name="mock_trx_id" class="form-control" placeholder="e.g. TRX-BKH-9012 (Simulated ID only - no card/PIN)">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <label class="form-label" for="food_item">Food Item (Prices Excl. Tax) <span class="required">*</span></label>
-                                        <select id="food_item" name="food_item" class="form-control" onchange="syncUnitPrice()">
+                                        <select id="food_item" name="food_item" class="form-control" onchange="syncUnitPrice()" required>
                                             <option value="" data-price="0">select</option>
                                             <option value="Kacchi Biryani (Half)" data-price="320">Kacchi Biryani (Half) - 320.00</option>
                                             <option value="Chicken Roast Pulao" data-price="280">Chicken Roast Pulao - 280.00</option>
@@ -88,7 +97,7 @@
                                 <tr>
                                     <td>
                                         <label class="form-label" for="quantity">Quantity <span class="required">*</span></label>
-                                        <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="100" value="1" onchange="updateLineSubtotal()" onkeyup="updateLineSubtotal()">
+                                        <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="100" value="1" onchange="updateLineSubtotal()" onkeyup="updateLineSubtotal()" required>
                                     </td>
                                     <td>
                                         <label class="form-label" for="subtotal">Line Subtotal</label>
@@ -106,8 +115,8 @@
 
                         <table class="button-table">
                             <tr>
-                                <td><button type="button" class="btn">Add Item</button></td>
-                                <td><button type="button" class="btn">Remove Last</button></td>
+                                <td><button type="button" id="addItemBtn" class="btn">Add Item</button></td>
+                                <td><button type="button" id="removeLastBtn" class="btn">Remove Last</button></td>
                                 <td><button type="submit" class="btn">Place Order</button></td>
                                 <td><button type="reset" class="btn">Clear</button></td>
                             </tr>
@@ -150,5 +159,6 @@
         </tr>
     </table>
 
+    <script src="staff.js"></script>
 </body>
 </html>

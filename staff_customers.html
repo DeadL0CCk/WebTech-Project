@@ -31,7 +31,7 @@
                     <h1 class="page-title">Customer &amp; Order Option Management</h1>
                     <p id="custMsg" class="msg"></p>
 
-                    <form action="#" method="post">
+                    <form id="customerForm" action="#" method="post" onsubmit="return validateCustomerForm()" novalidate>
                         <fieldset>
                             <legend>Customer &amp; Outlet Details</legend>
                             <table class="form-table">
@@ -48,7 +48,7 @@
                                 <tr>
                                     <td>
                                         <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
-                                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="01711000111" pattern="[0-9]{11}" required>
+                                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="01711000111" pattern="01[3-9][0-9]{8}" required>
                                     </td>
                                     <td>
                                         <label class="form-label" for="outlet">Outlet / Location <span class="required">*</span></label>
@@ -81,9 +81,9 @@
                         <table class="button-table">
                             <tr>
                                 <td><button type="submit" class="btn">Add Customer</button></td>
-                                <td><button type="button" class="btn">Update</button></td>
+                                <td><button type="button" id="updateCustomerBtn" class="btn">Update</button></td>
                                 <td><button type="reset" class="btn">Clear</button></td>
-                                <td><button type="button" class="btn">Delete</button></td>
+                                <td><button type="button" id="deleteCustomerBtn" class="btn">Delete</button></td>
                             </tr>
                         </table>
                     </form>
@@ -98,7 +98,7 @@
                                     <input type="text" id="search_customer" name="search_customer" class="form-control" placeholder="Search by name, phone, outlet, or address">
                                 </td>
                                 <td class="search-col-btn">
-                                    <button type="button" class="search-btn">Search</button>
+                                    <button type="button" id="searchCustomerBtn" class="search-btn">Search</button>
                                 </td>
                             </tr>
                         </table>
@@ -147,5 +147,6 @@
         </tr>
     </table>
 
+    <script src="staff.js"></script>
 </body>
 </html>
