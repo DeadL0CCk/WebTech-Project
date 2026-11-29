@@ -1,0 +1,499 @@
+/* ==========================================================================
+   1. ADMIN PANEL STYLES (Base Master Theme)
+   ========================================================================== */
+body {
+    margin: 20px;
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: black;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: black;
+    margin-top: 10px;
+}
+
+.loginTable {
+    width: 900px;
+    border: 2px solid gray;
+    background-color: white;
+}
+
+.loginLeft {
+    width: 320px;
+    height: 380px;
+    padding: 20px;
+    border-right: 2px solid gray;
+    background-color: lightgray;
+    text-align: center;
+}
+
+.loginRight {
+    width: 520px;
+    padding: 35px;
+    background-color: white;
+}
+
+.loginBox {
+    border: 2px solid gray;
+    padding: 20px;
+    background-color: white;
+}
+
+.adminTable {
+    width: 1100px;
+    border: 2px solid gray;
+    background-color: white;
+}
+
+.sideMenu {
+    width: 230px;
+    padding: 15px;
+    border-right: 2px solid gray;
+    background-color: lightgray;
+    vertical-align: top;
+}
+
+.sideMenu p {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+}
+
+.sideMenu a {
+    color: black;
+    text-decoration: none;
+}
+
+.menuCurrent {
+    background-color: lightgray;
+    padding: 6px;
+    border: 1px solid gray;
+}
+
+.mainContent {
+    width: 820px;
+    padding: 15px;
+    background-color: white;
+    vertical-align: top;
+}
+
+.infoTable {
+    width: 100%;
+    border: 1px solid gray;
+}
+
+.infoTable th {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: lightgray;
+    text-align: left;
+}
+
+.infoTable td {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+}
+
+fieldset {
+    border: 2px solid gray;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: white;
+}
+
+input, select, button {
+    border: 1px solid gray;
+    padding: 8px;
+    margin: 4px;
+}
+
+button {
+    background-color: lightgray;
+    color: black;
+}
+
+
+
+
+
+/* ==========================================================================
+   2. STAFF PANEL STYLES (Unified to Match Admin UI)
+   ========================================================================== */
+.main-layout {
+    width: 1100px;
+    border: 2px solid gray;
+    background-color: white;
+}
+
+.main-layout td {
+    vertical-align: top;
+}
+
+.sidebar {
+    width: 230px;
+    padding: 15px;
+    border-right: 2px solid gray;
+    background-color: lightgray;
+    vertical-align: top;
+}
+
+.sidebar-title {
+    font-weight: bold;
+    font-size: 1.17em;
+    color: black;
+    margin: 10px 0 15px 0;
+    text-align: left;
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+    margin: 12px 0;
+}
+
+.sidebar-menu li a {
+    display: block;
+    color: black;
+    text-decoration: none;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li.active a {
+    background-color: lightgray;
+    padding: 6px;
+    border: 1px solid gray;
+    color: black;
+}
+
+.content-area {
+    width: 820px;
+    padding: 15px;
+    background-color: white;
+    vertical-align: top;
+}
+
+.page-title {
+    color: black;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+legend {
+    font-weight: bold;
+    color: black;
+    padding: 0 6px;
+}
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.form-table td {
+    border: none;
+    padding: 6px 8px;
+    width: 50%;
+}
+
+.form-table td[colspan="2"] {
+    width: 100%;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: black;
+}
+
+.required {
+    color: #c43c3c;
+}
+
+.form-control {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin: 4px 0;
+    border: 1px solid gray;
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    border-color: black;
+    outline: none;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #eeeeee;
+    color: #555555;
+}
+
+.button-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.button-table td {
+    border: none;
+    padding: 6px 4px;
+    text-align: center;
+}
+
+.btn {
+    width: 100%;
+    max-width: 180px;
+    padding: 8px 14px;
+    margin: 4px;
+    font-size: 0.95rem;
+    font-weight: normal;
+    cursor: pointer;
+    border: 1px solid gray;
+    background-color: lightgray;
+    color: black;
+}
+
+.btn:hover {
+    background-color: #c4c4c4;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    background-color: #ececec;
+    color: #777777;
+}
+
+.list-section-title {
+    font-size: 1.25rem;
+    color: black;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.search-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.search-table td {
+    border: none;
+    padding: 4px;
+}
+
+.search-col-input {
+    width: 82%;
+}
+
+.search-col-btn {
+    width: 18%;
+    text-align: right;
+    vertical-align: bottom;
+}
+
+.search-btn {
+    padding: 8px 20px;
+    margin: 4px;
+    font-weight: normal;
+    cursor: pointer;
+    border: 1px solid gray;
+    background-color: lightgray;
+    color: black;
+}
+
+.search-btn:hover {
+    background-color: #c4c4c4;
+}
+
+.data-table {
+    width: 100%;
+    border: 1px solid gray;
+    margin-top: 10px;
+    background-color: white;
+}
+
+.data-table th {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: lightgray;
+    color: black;
+    text-align: left;
+    font-weight: bold;
+}
+
+.data-table td {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+    color: black;
+    text-align: left;
+}
+
+.data-table tbody tr:hover td {
+    background-color: #f2f2f2;
+}
+
+.data-table tbody tr.clickable-row {
+    cursor: pointer;
+}
+
+.data-table tbody tr.selected-row td {
+    background-color: lightgray;
+    font-weight: bold;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    background-color: white;
+    border: 2px solid gray;
+    padding: 25px;
+}
+
+.slip-box {
+    border: 2px solid gray;
+    padding: 15px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    background-color: white;
+    color: black;
+}
+
+.slip-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: lightgray;
+    border: 1px solid gray;
+}
+
+.slip-line {
+    margin-top: 8px;
+}
+
+.msg {
+    font-weight: bold;
+    margin-bottom: 12px;
+    min-height: 1.2em;
+}
+
+.error {
+    color: #c43c3c;
+}
+
+.ok {
+    color: #1f6e3d;
+}
+
+.field-error {
+    color: #c43c3c;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: block;
+    font-weight: normal;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+
+
+
+
+/* ==========================================================================
+   3. CUSTOMER PORTAL STYLES (Unified to Match Admin UI)
+   ========================================================================== */
+.sidebar-user {
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: black;
+    background-color: white;
+    border: 1px solid gray;
+    text-align: left;
+}
+
+.section-gap {
+    margin-top: 24px;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 0.95rem;
+    margin-top: 10px;
+    color: black;
+}
+
+.auth-switch a {
+    color: black;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.auth-switch a:hover {
+    background-color: lightgray;
+}
+
+@media print {
+    .sidebar,
+    .form-table,
+    .button-table,
+    .search-table,
+    .no-print,
+    fieldset,
+    h1.page-title,
+    #billMsg,
+    #billForm,
+    #checkoutMsg,
+    #checkoutForm,
+    .msg {
+        display: none !important;
+    }
+
+    body {
+        margin: 0;
+        background-color: white;
+        color: black;
+    }
+
+    .content-area {
+        width: 100%;
+        padding: 0;
+    }
+
+    .main-layout {
+        width: 100%;
+        border: none;
+    }
+
+    .main-layout td {
+        border: none;
+    }
+}
