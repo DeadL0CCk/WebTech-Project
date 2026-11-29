@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>5. Order Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1> Order Monitoring</h1>
+<table class="adminTable">
+    <tr>
+        <td class="sideMenu">
+            <h3>Restaurant System</h3>
+<p><a href="dashboard.html">Dashboard</a></p>
+<p><a href="users.html">User Management</a></p>
+<p><a href="foods.html">Food Menu Management</a></p>
+<p><a href="orders.html" class="menuCurrent">Order Monitoring</a></p>
+<p><a href="login.html">Logout</a></p>
+        </td>
+        <td class="mainContent">
+            <h2>Order Monitoring</h2>
+            <table class="infoTable">
+    <tr><th>Order ID</th><th>Date &amp; Time</th><th>Customer</th><th>Total (Tk)</th><th>Payment Status</th><th>Order Status</th></tr>
+    <tr><td>O001</td><td>2025-04-20 10:15</td><td>Rahim Ahmed</td><td>450</td><td>Paid</td><td>Pending</td></tr>
+    <tr><td>O002</td><td>2025-04-20 11:30</td><td>Ayesha Islam</td><td>320</td><td>Paid</td><td>Confirmed</td></tr>
+    <tr><td>O003</td><td>2025-04-20 12:45</td><td>Tanvir Hasan</td><td>680</td><td>Pending</td><td>Preparing</td></tr>
+    <tr><td>O004</td><td>2025-04-20 13:20</td><td>Mahin Ahmed</td><td>290</td><td>Paid</td><td>Ready</td></tr>
+</table>
+
+<form id="orderForm" onsubmit="return searchOrder()">
+    <fieldset>
+        <legend>Order Monitoring</legend>
+        <label for="orderId">Order ID:</label>
+        <input type="text" id="orderId" name="orderId" required>
+        <button type="submit">Search Order</button>
+        <button type="reset" onclick="clearOrderDetails()">Clear</button>
+        <p><b>Order Details:</b></p>
+        <p id="orderDetails"></p>
+    </fieldset>
+</form>
+
+<script>
+
+let orderList = [
+    {id:"O001", customer:"Rahim Ahmed", amount:"450", payment:"Paid", status:"Pending"},
+    {id:"O002", customer:"Ayesha Islam", amount:"320", payment:"Paid", status:"Confirmed"},
+    {id:"O003", customer:"Tanvir Hasan", amount:"680", payment:"Pending", status:"Preparing"},
+    {id:"O004", customer:"Mahin Ahmed", amount:"290", payment:"Paid", status:"Ready"}
+];
+
+function searchOrder() {
+    let orderId = document.getElementById("orderId").value;
+    for (let i = 0; i < orderList.length; i++) {
+        if (orderList[i].id == orderId) {
+            document.getElementById("orderDetails").innerHTML =
+                "Customer: " + orderList[i].customer +
+                " | Total: " + orderList[i].amount +
+                " | Payment: " + orderList[i].payment +
+                " | Status: " + orderList[i].status;
+            return false;
+        }
+    }
+    document.getElementById("orderDetails").innerHTML = "Order not found.";
+    return false;
+}
+
+function clearOrderDetails() {
+    document.getElementById("orderDetails").innerHTML = "";
+}
+</script>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

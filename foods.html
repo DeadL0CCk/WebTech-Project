@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>4. Food Menu Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Food Menu Management</h1>
+<table class="adminTable">
+    <tr>
+        <td class="sideMenu">
+            <h3>Restaurant System</h3>
+<p><a href="dashboard.html">Dashboard</a></p>
+<p><a href="users.html">User Management</a></p>
+<p><a href="foods.html" class="menuCurrent">Food Menu Management</a></p>
+<p><a href="orders.html">Order Monitoring</a></p>
+<p><a href="login.html">Logout</a></p>
+        </td>
+        <td class="mainContent">
+            <h2>Food Menu Management</h2>
+            <table class="infoTable" id="foodTable"></table>
+
+<form id="foodForm" onsubmit="return addFood()">
+    <fieldset>
+        <legend>Food Information</legend>
+        <table>
+            <tr><td><label for="foodId">Food ID:</label></td><td><input type="text" id="foodId" name="foodId" required></td></tr>
+            <tr><td><label for="foodName">Food Name:</label></td><td><input type="text" id="foodName" name="foodName" required></td></tr>
+            <tr><td><label for="foodCategory">Category:</label></td><td><input type="text" id="foodCategory" name="foodCategory" required></td></tr>
+            <tr><td><label for="foodPrice">Price:</label></td><td><input type="number" id="foodPrice" name="foodPrice" min="1" required></td></tr>
+            <tr><td><label for="foodAvailability">Availability:</label></td><td>
+                <select id="foodAvailability" name="foodAvailability"><option>Available</option><option>Unavailable</option></select>
+            </td></tr>
+        </table>
+        <p>
+            <button type="submit">Add Food</button>
+            <button type="button" onclick="findFood()">Find Food</button>
+            <button type="button" onclick="updateFood()">Update Food</button>
+            <button type="button" onclick="deleteFood()">Delete Food</button>
+            <button type="reset" onclick="clearFoodMessage()">Clear</button>
+        </p>
+        <p id="foodMessage"></p>
+    </fieldset>
+</form>
+
+<script>
+function clearFoodMessage() {
+    document.getElementById("foodMessage").innerHTML = "";
+}
+
+let foodList = [
+    {id:"F001", name:"Chicken Burger", category:"Fast Food", price:"150", availability:"Available"},
+    {id:"F002", name:"Beef Pizza", category:"Pizza", price:"250", availability:"Available"},
+    {id:"F003", name:"French Fries", category:"Snacks", price:"100", availability:"Available"},
+    {id:"F004", name:"Cold Coffee", category:"Beverages", price:"120", availability:"Unavailable"}
+];
+
+function showFoods() {
+    let rows = "<tr><th>Food ID</th><th>Food Name</th><th>Category</th><th>Price (Tk)</th><th>Availability</th></tr>";
+    for (let i = 0; i < foodList.length; i++) {
+        rows += "<tr><td>" + foodList[i].id + "</td><td>" + foodList[i].name +
+            "</td><td>" + foodList[i].category + "</td><td>" + foodList[i].price +
+            "</td><td>" + foodList[i].availability + "</td></tr>";
+    }
+    document.getElementById("foodTable").innerHTML = rows;
+}
+
+function checkFoodForm() {
+    if (document.getElementById("foodId").value == "" ||
+        document.getElementById("foodName").value == "" ||
+        document.getElementById("foodCategory").value == "" ||
+        document.getElementById("foodPrice").value == "") {
+        alert("Please fill in all food information.");
+        return false;
+    }
+    if (Number(document.getElementById("foodPrice").value) <= 0) {
+        alert("Price must be greater than zero.");
+        return false;
+    }
+    return true;
+}
+
+function addFood() {
+    if (checkFoodForm() == false) { return false; }
+    let foodId = document.getElementById("foodId").value;
+    for (let i = 0; i < foodList.length; i++) {
+        if (foodList[i].id == foodId) {
+            alert("Food ID already exists.");
+            return false;
+        }
+    }
+    let newFood = {
+        id:foodId,
+        name:document.getElementById("foodName").value,
+        category:document.getElementById("foodCategory").value,
+        price:document.getElementById("foodPrice").value,
+        availability:document.getElementById("foodAvailability").value
+    };
+    foodList.push(newFood);
+    showFoods();
+    document.getElementById("foodMessage").innerHTML = "Food added.";
+    return false;
+}
+
+function findFood() {
+    let foodId = document.getElementById("foodId").value;
+    for (let i = 0; i < foodList.length; i++) {
+        if (foodList[i].id == foodId) {
+            document.getElementById("foodName").value = foodList[i].name;
+            document.getElementById("foodCategory").value = foodList[i].category;
+            document.getElementById("foodPrice").value = foodList[i].price;
+            document.getElementById("foodAvailability").value = foodList[i].availability;
+            document.getElementById("foodMessage").innerHTML = "Food found.";
+            return;
+        }
+    }
+    alert("Food not found.");
+}
+
+function updateFood() {
+    if (checkFoodForm() == false) { return; }
+    let foodId = document.getElementById("foodId").value;
+    for (let i = 0; i < foodList.length; i++) {
+        if (foodList[i].id == foodId) {
+            foodList[i].name = document.getElementById("foodName").value;
+            foodList[i].category = document.getElementById("foodCategory").value;
+            foodList[i].price = document.getElementById("foodPrice").value;
+            foodList[i].availability = document.getElementById("foodAvailability").value;
+            showFoods();
+            document.getElementById("foodMessage").innerHTML = "Food updated.";
+            return;
+        }
+    }
+    alert("Food not found.");
+}
+
+function deleteFood() {
+    let foodId = document.getElementById("foodId").value;
+    let newList = [];
+    let found = false;
+    for (let i = 0; i < foodList.length; i++) {
+        if (foodList[i].id == foodId) {
+            found = true;
+        } else {
+            newList.push(foodList[i]);
+        }
+    }
+    if (found == true) {
+        foodList = newList;
+        showFoods();
+        document.getElementById("foodMessage").innerHTML = "Food deleted.";
+    } else {
+        alert("Food not found.");
+    }
+}
+
+showFoods();
+</script>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

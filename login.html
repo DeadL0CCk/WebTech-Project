@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>1.Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1> Admin Login</h1>
+<table class="loginTable">
+    <tr>
+        <td class="loginLeft">
+            <h1>Restaurant</h1>
+            <h2>Management System</h2>
+        </td>
+        <td class="loginRight">
+            <fieldset class="loginBox">
+                <legend>Admin Login</legend>
+                <form id="loginForm" onsubmit="return validateLogin()">
+                    <p>
+                        <label for="adminName">Username / Email:</label><br>
+                        <input type="text" id="adminName" name="adminName" required>
+                    </p>
+                    <p>
+                        <label for="adminPassword">Password:</label><br>
+                        <input type="password" id="adminPassword" name="adminPassword" required>
+                    </p>
+                    <p>
+                        <button type="submit">Login</button>
+                        <button type="reset" onclick="clearLoginMessage()">Reset</button>
+                    </p>
+                    <p id="loginMessage"></p>
+                </form>
+            </fieldset>
+        </td>
+    </tr>
+</table>
+<script>
+
+function clearLoginMessage() {
+    document.getElementById("loginMessage").innerHTML = "";
+}
+
+function validateLogin() {
+    let adminName = document.getElementById("adminName").value;
+    let adminPassword = document.getElementById("adminPassword").value;
+
+    if (adminName == "" || adminPassword == "") {
+        alert("Please enter username and password.");
+        return false;
+    }
+
+    if (adminName == "admin" && adminPassword == "1234") {
+        document.getElementById("loginMessage").innerHTML =
+            '<a href="dashboard.html">Login successful. Open Dashboard</a>';
+    } else {
+        document.getElementById("loginMessage").innerHTML = "Wrong username or password.";
+    }
+    return false;
+}
+</script>
+</body>
+</html>

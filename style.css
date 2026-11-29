@@ -1,0 +1,119 @@
+
+
+body {
+    margin: 20px;
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: black;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: black;
+    margin-top: 10px;
+}
+
+.loginTable {
+    width: 900px;
+    border: 2px solid gray;
+    background-color: white;
+}
+
+.loginLeft {
+    width: 320px;
+    height: 380px;
+    padding: 20px;
+    border-right: 2px solid gray;
+    background-color: lightgray;
+    text-align: center;
+}
+
+.loginRight {
+    width: 520px;
+    padding: 35px;
+    background-color: white;
+}
+
+.loginBox {
+    border: 2px solid gray;
+    padding: 20px;
+    background-color: white;
+}
+
+.adminTable {
+    width: 1100px;
+    border: 2px solid gray;
+    background-color: white;
+}
+
+.sideMenu {
+    width: 230px;
+    padding: 15px;
+    border-right: 2px solid gray;
+    background-color: lightgray;
+    vertical-align: top;
+}
+
+.sideMenu p {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+}
+
+.sideMenu a {
+    color: black;
+    text-decoration: none;
+}
+
+.menuCurrent {
+    background-color: lightgray;
+    padding: 6px;
+    border: 1px solid gray;
+}
+
+.mainContent {
+    width: 820px;
+    padding: 15px;
+    background-color: white;
+    vertical-align: top;
+}
+
+.infoTable {
+    width: 100%;
+    border: 1px solid gray;
+}
+
+.infoTable th {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: lightgray;
+    text-align: left;
+}
+
+.infoTable td {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: white;
+}
+
+fieldset {
+    border: 2px solid gray;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: white;
+}
+
+input, select, button {
+    border: 1px solid gray;
+    padding: 8px;
+    margin: 4px;
+}
+
+button {
+    background-color: lightgray;
+    color: black;
+}

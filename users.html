@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>3. User Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1> User Management</h1>
+<table class="adminTable">
+    <tr>
+        <td class="sideMenu">
+            <h3>Restaurant System</h3>
+<p><a href="dashboard.html">Dashboard</a></p>
+<p><a href="users.html" class="menuCurrent">User Management</a></p>
+<p><a href="foods.html">Food Menu Management</a></p>
+<p><a href="orders.html">Order Monitoring</a></p>
+<p><a href="login.html">Logout</a></p>
+        </td>
+        <td class="mainContent">
+            <h2>User Management</h2>
+            <table class="infoTable" id="userTable"></table>
+
+<form id="userForm" onsubmit="return addUser()">
+    <fieldset>
+        <legend>User Information </legend>
+        <table>
+            <tr><td><label for="userId">User ID:</label></td><td><input type="text" id="userId" name="userId" required></td></tr>
+            <tr><td><label for="userName">Full Name:</label></td><td><input type="text" id="userName" name="userName" required></td></tr>
+            <tr><td><label for="userEmail">Email:</label></td><td><input type="email" id="userEmail" name="userEmail" required></td></tr>
+            <tr><td><label for="userPhone">Phone:</label></td><td><input type="text" id="userPhone" name="userPhone" pattern="[0-9]{11}" title="Enter 11 digits" required></td></tr>
+            <tr><td><label for="userRole">Role:</label></td><td>
+                <select id="userRole" name="userRole">
+                    <option>Admin</option><option>Manager</option><option>Staff</option><option>Customer</option>
+                </select>
+            </td></tr>
+            <tr><td><label for="userStatus">Status:</label></td><td>
+                <select id="userStatus" name="userStatus"><option>Active</option><option>Inactive</option></select>
+            </td></tr>
+        </table>
+        <p>
+            <button type="submit">Add User</button>
+            <button type="button" onclick="findUser()">Find User</button>
+            <button type="button" onclick="updateUser()">Update User</button>
+            <button type="button" onclick="deleteUser()">Delete User</button>
+            <button type="reset" onclick="clearUserMessage()">Clear</button>
+        </p>
+        <p id="userMessage"></p>
+    </fieldset>
+</form>
+
+<script>
+
+function clearUserMessage() {
+    document.getElementById("userMessage").innerHTML = "";
+}
+
+let userList = [
+    {id:"U001", name:"Shahin Ahmed", email:"shahin@gmail.com", phone:"01711111111", role:"Admin", status:"Active"},
+    {id:"U002", name:"Nabila Islam", email:"nabila@gmail.com", phone:"01722222222", role:"Manager", status:"Active"},
+    {id:"U003", name:"Rakib Hasan", email:"rakib@gmail.com", phone:"01733333333", role:"Staff", status:"Inactive"}
+];
+
+function showUsers() {
+    let rows = "<tr><th>User ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th></tr>";
+    for (let i = 0; i < userList.length; i++) {
+        rows += "<tr><td>" + userList[i].id + "</td><td>" + userList[i].name +
+            "</td><td>" + userList[i].email + "</td><td>" + userList[i].phone +
+            "</td><td>" + userList[i].role + "</td><td>" + userList[i].status + "</td></tr>";
+    }
+    document.getElementById("userTable").innerHTML = rows;
+}
+
+function checkUserForm() {
+    let userId = document.getElementById("userId").value;
+    let userName = document.getElementById("userName").value;
+    let userEmail = document.getElementById("userEmail").value;
+    let userPhone = document.getElementById("userPhone").value;
+    if (userId == "" || userName == "" || userEmail == "" || userPhone == "") {
+        alert("Please fill in all user information.");
+        return false;
+    }
+    if (userPhone.length != 11) {
+        alert("Phone number must have 11 digits.");
+        return false;
+    }
+    return true;
+}
+
+function addUser() {
+    if (checkUserForm() == false) { return false; }
+    let userId = document.getElementById("userId").value;
+    for (let i = 0; i < userList.length; i++) {
+        if (userList[i].id == userId) {
+            alert("User ID already exists.");
+            return false;
+        }
+    }
+    let newUser = {
+        id:userId,
+        name:document.getElementById("userName").value,
+        email:document.getElementById("userEmail").value,
+        phone:document.getElementById("userPhone").value,
+        role:document.getElementById("userRole").value,
+        status:document.getElementById("userStatus").value
+    };
+    userList.push(newUser);
+    showUsers();
+    document.getElementById("userMessage").innerHTML = "User added.";
+    return false;
+}
+
+function findUser() {
+    let userId = document.getElementById("userId").value;
+    for (let i = 0; i < userList.length; i++) {
+        if (userList[i].id == userId) {
+            document.getElementById("userName").value = userList[i].name;
+            document.getElementById("userEmail").value = userList[i].email;
+            document.getElementById("userPhone").value = userList[i].phone;
+            document.getElementById("userRole").value = userList[i].role;
+            document.getElementById("userStatus").value = userList[i].status;
+            document.getElementById("userMessage").innerHTML = "User found.";
+            return;
+        }
+    }
+    alert("User not found.");
+}
+
+function updateUser() {
+    if (checkUserForm() == false) { return; }
+    let userId = document.getElementById("userId").value;
+    for (let i = 0; i < userList.length; i++) {
+        if (userList[i].id == userId) {
+            userList[i].name = document.getElementById("userName").value;
+            userList[i].email = document.getElementById("userEmail").value;
+            userList[i].phone = document.getElementById("userPhone").value;
+            userList[i].role = document.getElementById("userRole").value;
+            userList[i].status = document.getElementById("userStatus").value;
+            showUsers();
+            document.getElementById("userMessage").innerHTML = "User updated.";
+            return;
+        }
+    }
+    alert("User not found.");
+}
+
+function deleteUser() {
+    let userId = document.getElementById("userId").value;
+    let newList = [];
+    let found = false;
+    for (let i = 0; i < userList.length; i++) {
+        if (userList[i].id == userId) {
+            found = true;
+        } else {
+            newList.push(userList[i]);
+        }
+    }
+    if (found == true) {
+        userList = newList;
+        showUsers();
+        document.getElementById("userMessage").innerHTML = "User deleted.";
+    } else {
+        alert("User not found.");
+    }
+}
+
+showUsers();
+</script>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
