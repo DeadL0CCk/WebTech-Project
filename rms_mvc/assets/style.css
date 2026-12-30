@@ -1,0 +1,503 @@
+/* ==========================================================================
+   RMS MVC — Unified Grayscale Theme (Matches Admin, Staff & Customer UI)
+   ========================================================================== */
+body {
+    margin: 20px;
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: black;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: black;
+    margin-top: 10px;
+}
+
+.main-layout {
+    width: 1120px;
+    max-width: 100%;
+    border: 2px solid gray;
+    background-color: white;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+.main-layout > tbody > tr > td {
+    vertical-align: top;
+}
+
+.sidebar {
+    width: 240px;
+    padding: 15px;
+    border-right: 2px solid gray;
+    background-color: lightgray;
+    vertical-align: top;
+}
+
+.sidebar-title {
+    font-weight: bold;
+    font-size: 1.17em;
+    color: black;
+    margin: 6px 0 12px 0;
+    text-align: left;
+}
+
+.sidebar-user {
+    padding: 8px 10px;
+    margin: 0 0 12px 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: black;
+    background-color: white;
+    border: 1px solid gray;
+    text-align: left;
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    border: 1px solid gray;
+    background-color: white;
+    margin: 10px 0;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 10px;
+    color: black;
+    text-decoration: none;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li.active a {
+    background-color: #dcdcdc;
+    font-weight: bold;
+    color: black;
+}
+
+.content-area {
+    padding: 18px 20px;
+    background-color: white;
+    vertical-align: top;
+}
+
+.page-title {
+    color: black;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    font-size: 1.5em;
+    border-bottom: 2px solid gray;
+    padding-bottom: 6px;
+}
+
+fieldset {
+    border: 2px solid gray;
+    margin-top: 12px;
+    margin-bottom: 14px;
+    padding: 14px;
+    background-color: white;
+}
+
+legend {
+    font-weight: bold;
+    color: black;
+    padding: 0 6px;
+}
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+}
+
+.form-table td {
+    border: none;
+    padding: 6px 8px;
+    width: 50%;
+    vertical-align: top;
+}
+
+.form-table td[colspan="2"] {
+    width: 100%;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: black;
+    font-size: 0.92rem;
+}
+
+.required {
+    color: #c43c3c;
+}
+
+.form-control {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin: 2px 0;
+    border: 1px solid gray;
+    background-color: white;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    border-color: black;
+    outline: none;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #eeeeee;
+    color: #555555;
+}
+
+.button-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.button-table td {
+    border: none;
+    padding: 6px 4px;
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    max-width: 190px;
+    padding: 8px 14px;
+    margin: 2px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid gray;
+    background-color: lightgray;
+    color: black;
+    text-decoration: none;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.btn:hover {
+    background-color: #c4c4c4;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    background-color: #ececec;
+    color: #777777;
+}
+
+.btn-sm {
+    width: auto;
+    max-width: none;
+    padding: 4px 10px;
+    margin: 2px;
+    font-size: 0.82rem;
+    font-weight: normal;
+}
+
+.btn-danger {
+    color: #9e1f1f;
+    border-color: #9e1f1f;
+    background-color: #fff2f2;
+}
+
+.btn-danger:hover {
+    background-color: #ffdada;
+}
+
+.list-section-title {
+    font-size: 1.2rem;
+    color: black;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.section-gap {
+    margin-top: 22px;
+}
+
+.search-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.search-table td {
+    border: none;
+    padding: 4px;
+    vertical-align: bottom;
+}
+
+.search-col-input {
+    width: 72%;
+}
+
+.search-col-btn {
+    width: 28%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.search-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 2px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid gray;
+    background-color: lightgray;
+    color: black;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.search-btn:hover {
+    background-color: #c4c4c4;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid gray;
+    margin-top: 8px;
+    background-color: white;
+    font-size: 0.92rem;
+}
+
+.data-table th {
+    border: 1px solid gray;
+    padding: 9px;
+    background-color: lightgray;
+    color: black;
+    text-align: left;
+    font-weight: bold;
+}
+
+.data-table td {
+    border: 1px solid gray;
+    padding: 8px 9px;
+    background-color: white;
+    color: black;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover td {
+    background-color: #f4f4f4;
+}
+
+.data-table tbody tr.selected-row td {
+    background-color: #e2e2e2;
+    font-weight: bold;
+}
+
+.kpi-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+}
+
+.kpi-table th {
+    border: 1px solid gray;
+    padding: 10px;
+    background-color: lightgray;
+    text-align: center;
+}
+
+.kpi-table td {
+    border: 1px solid gray;
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    background-color: white;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 660px;
+    margin: 28px auto;
+    background-color: white;
+    border: 2px solid gray;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 0.95rem;
+    margin-top: 12px;
+    color: black;
+}
+
+.auth-switch a {
+    color: black;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.demo-box {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border: 1px dashed gray;
+    background-color: #f7f7f7;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.demo-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+.demo-box th,
+.demo-box td {
+    border: 1px solid #c0c0c0;
+    padding: 4px 6px;
+    text-align: left;
+}
+
+.demo-box th {
+    background-color: #e8e8e8;
+}
+
+.demo-box th:first-child,
+.demo-box td:first-child,
+.demo-box th:last-child,
+.demo-box td:last-child {
+    white-space: nowrap;
+}
+
+.slip-box {
+    border: 2px solid gray;
+    padding: 16px;
+    margin-top: 14px;
+    margin-bottom: 18px;
+    background-color: white;
+    color: black;
+}
+
+.slip-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.08rem;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: lightgray;
+    border: 1px solid gray;
+}
+
+.slip-line {
+    margin-top: 8px;
+}
+
+.msg {
+    font-weight: bold;
+    margin-bottom: 10px;
+    min-height: 1.2em;
+}
+
+.error {
+    color: #b52424;
+    padding: 6px 10px;
+    border: 1px solid #b52424;
+    background-color: #fff3f3;
+}
+
+.ok {
+    color: #1d6336;
+    padding: 6px 10px;
+    border: 1px solid #1d6336;
+    background-color: #f1fbf4;
+}
+
+.field-error {
+    color: #b52424;
+    font-size: 0.82rem;
+    margin-top: 3px;
+    display: block;
+    font-weight: normal;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.empty-cell {
+    text-align: center !important;
+    color: #666666 !important;
+    font-style: italic;
+}
+
+.quick-links td {
+    text-align: center;
+    padding: 14px;
+}
+
+@media print {
+    .sidebar,
+    .form-table,
+    .button-table,
+    .search-table,
+    .no-print,
+    fieldset,
+    h1.page-title,
+    #billForm,
+    #checkoutForm,
+    .msg {
+        display: none !important;
+    }
+
+    body {
+        margin: 0;
+        background-color: white;
+        color: black;
+    }
+
+    .content-area {
+        width: 100%;
+        padding: 0;
+    }
+
+    .main-layout {
+        width: 100%;
+        border: none;
+    }
+
+    .main-layout > tbody > tr > td {
+        border: none;
+    }
+}
+
+/* AJAX live search status line */
+.ajax-status {
+    font-size: 12px;
+    color: #555;
+    margin: 4px 0 8px;
+    min-height: 16px;
+}
