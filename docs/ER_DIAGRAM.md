@@ -4,9 +4,9 @@ Database: `rms_mvc` (MariaDB / MySQL, InnoDB). Schema source: `rms_mvc/database/
 
 ```mermaid
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : "places (customer_code)"
-    ORDERS ||--|| INVOICES : "has (order_code)"
-    USERS }o..o{ CUSTOMERS : "account link (customer_code)"
+    CUSTOMERS |o--o{ ORDERS : "places (customer_code)"
+    ORDERS ||--o| INVOICES : "has (order_code)"
+    CUSTOMERS |o..o| USERS : "account link (customer_code)"
 
     USERS {
         int id PK
@@ -86,9 +86,9 @@ erDiagram
 
 | Relation | Type | Rule |
 |---|---|---|
-| `customers.customer_code` → `orders.customer_code` | One customer has many orders | Foreign key. `ON DELETE SET NULL` keeps old orders when a customer is deleted. |
-| `orders.order_code` → `invoices.order_code` | One order has one invoice | Foreign key. `ON DELETE CASCADE`. |
-| `users.customer_code` → `customers.customer_code` | Customer login account to customer record | Logical link in code, no foreign key. Staff and Admin users store an empty value. |
+| `customers.customer_code` → `orders.customer_code` | One customer has many orders; an order has zero or one customer | Foreign key, column is nullable. `ON DELETE SET NULL` keeps old orders when a customer is deleted. |
+| `orders.order_code` → `invoices.order_code` | One order has zero or one invoice | Foreign key. Unique key on `invoices.order_code`. `ON DELETE CASCADE`. |
+| `users.customer_code` → `customers.customer_code` | A customer has zero or one login account | Logical link in code, no foreign key. Staff and Admin users store an empty value. |
 | `orders.items` → `foods.food_code` | Each order line item points to a food | Line items are stored as JSON text inside `orders.items`. Contains `food_code`, `food_item`, `unit_price`, `quantity`, `special_note`, `line_total`. |
 
 ## Notes
