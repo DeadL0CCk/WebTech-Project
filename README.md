@@ -56,6 +56,20 @@ Database settings are in `rms_mvc/models/DB.php` (host `127.0.0.1`, user `root`,
 Foreign keys: `orders.customer_code → customers.customer_code` and `invoices.order_code → orders.order_code`.
 See [`docs/ER_DIAGRAM.md`](docs/ER_DIAGRAM.md) for the ER diagram.
 
+## Screenshots
+
+Browser checks of the final app:
+
+| Staff — Customer search (AJAX) | Staff — Order queue (AJAX) |
+|---|---|
+| ![Staff customer AJAX search](screenshots/03-staff-ajax-customers.png) | ![Staff order AJAX search](screenshots/05-staff-ajax-orders.png) |
+
+| Customer — Menu search (AJAX) | Customer — Status refresh (AJAX) |
+|---|---|
+| ![Customer menu AJAX search](screenshots/07-customer-ajax-menu.png) | ![Customer tracking AJAX refresh](screenshots/11-customer-ajax-tracking.png) |
+
+More screenshots are in `screenshots/`.
+
 ## Repo Structure
 
 ```
